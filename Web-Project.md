@@ -1,5 +1,10 @@
 In this Project we developed a Responsive and Interactive MEAN stack application for a Case Tracking System.
-* ## Step 1: we used Angular and Bootstrap to create a Responsive and Interactive Front-end
+1. we used Angular and Bootstrap to create a Responsive and Interactive Front-end
+1. we created a database with Firebase. Firebase gives us a complete solution for backend and a real time Database
+1. we used two external APIs......
+1. It should establish clear communication between client and server, modules, services, etc.
+
+## Step 1: we used Angular and Bootstrap to create a Responsive and Interactive Front-end
 
 ### Dashboard page
 ```html
@@ -50,14 +55,121 @@ export class DashboardComponent implements OnInit {
 
 ![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/output1.JPG)
 
-### Cases Page
+### Caselist Page
+
+```ts
+caselist.service.ts
+
+import { Injectable } from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CaselistService {
+
+  constructor(private httpClient: HttpClient) { }
+
+  getAllCasesForAUser(){
+    return this.httpClient.get<any>('https://cors-anywhere.herokuapp.com/https://rest-service-case-tracking.firebaseapp.com/api/v1/cases/');
+  }
+
+
+
+}
+```
+
+```ts
+
+caselist.component.ts
+
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import { AuthService } from '../../shared/services/auth.service';
+import {CaselistService} from './caselist.service';
+import { Router, ActivatedRoute, ParamMap } from '@angular/router';
+
+@Component({
+  selector: 'app-caselist',
+  templateUrl: './caselist.component.html',
+  styleUrls: ['./caselist.component.css']
+})
+
+export class CaselistComponent implements OnInit {
+  @ViewChild('user') user: ElementRef;
+  caseList = [];
+  newData = [];
+  list;
+  errors;
+  currentUserEmail;
+  constructor(public authService: AuthService, private caselistService: CaselistService, private router: Router) {
+    this.currentUserEmail = this.authService.getUserData;
+    this.caselistService.getAllCasesForAUser().subscribe((result: any) => {
+        this.caseList = Object.keys(result).map(keyForHits => {
+          return{
+            name: result[keyForHits].data.name, manager: result[keyForHits].data.manager, COI: result[keyForHits].data.COI, usersWithCOI: result[keyForHits].data.usersWithCOI
+          };
+        });
+
+        this.caseList = this.filterData(this.caseList);
+
+      }, error => {
+        this.errors = 'Error when submitting request. Check your input. Also, you might need to wait since the api calls are limited.';
+      }
+    );
+  }
+
+  ngOnInit(): void {
+  }
+
+  filterData(data){
+    this.newData = [];
+    for (let i = 0; i < data.length; i++) {
+      let users = [];
+      users = data[i].usersWithCOI;
+      console.log("Users from filter" + users);
+      if(users !== undefined){
+        if (data[i].manager === this.currentUserEmail && !users.includes(this.currentUserEmail)){
+          this.newData.push(data[i]);
+        }
+      }}
+    return this.newData;
+      }
+
+log(value) {
+    console.log(value);
+}
+refresh(){
+  this.currentUserEmail = this.authService.getUserData;
+
+  this.caselistService.getAllCasesForAUser().subscribe((result: any) => {
+      this.caseList = Object.keys(result).map(keyForHits => {
+        return{
+          name: result[keyForHits].data.name, manager: result[keyForHits].data.manager
+        };
+      });
+
+      this.caseList = this.filterData(this.caseList);
+    }, error => {
+      this.errors = 'Error when submitting request. Check your input. Also, you might need to wait since the api calls are limited.';
+    }
+  );
+}
+}
+
+```
 
 ![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/output2.JPG)
 
 
-* **Step 2. we created a database with Firebase. Firebase gives us a complete solution for backend and a real time Database**
-* **step 3. we used two external APIs......**
-* **step 4. It should establish clear communication between client and server, modules, services, etc.**
+## Step 2. we created a database with Firebase. <br>
+### Why firebase?
+* Firebase gives us a complete solution for backend and a real time Database. It is a Backend-as-a-Service (Baas). 
+* It gives developers tools and services to develop quality apps, grow their user base. 
+* It is built on Google’s infrastructure. 
+* Firebase is grouped as a NoSQL database program, data stored in JSON-like documents.
+
+## step 3. we used two external APIs......
+## step 4. It should establish clear communication between client and server, modules, services, etc.
 
  
 
