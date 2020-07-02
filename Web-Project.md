@@ -1,8 +1,12 @@
+Please consult the README for the whole project to understand how to install and run the project
+
 In this project we developed a Responsive and Interactive MEAN stack application for a Case Tracking System.
 1. We used Angular and Bootstrap to create a Responsive and Interactive Front-End
 1. We created a database with Firebase. Firebase gives us a complete solution for backend and a real time Database as well as datastorage
 1. We used many external APIs......
 1. It should establish clear communication between client and server, modules, services, etc.
+
+You may find the report here: https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/Case%20Tracking%20System%20with%20Access%20ControlRevised.pdf
 
 ## Step 1: we used Angular and Bootstrap to create a Responsive and Interactive Front-end
 
