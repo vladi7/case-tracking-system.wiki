@@ -278,6 +278,49 @@ export class FilelistService {
 
 ```
 
+## Conflict of interests Handling, when the file is accessed, then we add emails to the cases without that file.
+
+```
+ //handling of COI
+  handleOtherCases(id){
+    let currentUserEmail = this.authService.getUserData;
+    this.httpClient.get<any>('https://rest-service-case-tracking.firebaseapp.com/api/v1/cases/' + id).subscribe((result: any) => {
+
+      const COIlist = result.data.COI;
+        for (let caseName of COIlist){
+          this.httpClient.get<any>('https://rest-service-case-tracking.firebaseapp.com/api/v1/cases/' + caseName).subscribe((result2: any) => {
+
+            let name = result2.data.name;
+            let manager = result2.data.manager;
+            let date = result2.data.date;
+            let COI = result2.data.COI;
+            let usersWithCOI = [];
+            if (result2.data.usersWithCOI !== null && result2.data.usersWithCOI !== undefined){
+              usersWithCOI = result2.data.usersWithCOI;
+              if (!usersWithCOI.includes(currentUserEmail)){
+                usersWithCOI.push(currentUserEmail);
+              }
+            }
+            else {
+              usersWithCOI.push(currentUserEmail);
+            }
+            this.httpClient.post<any>('https://rest-service-case-tracking.firebaseapp.com/api/v1/case/', {name, manager, date, COI, usersWithCOI })
+              .subscribe((result3: any) => {
+                console.log(result3);
+              }, error => {
+                console.log(error);
+              });
+          }, error => {
+            console.log(error);
+          });
+        }
+      }, error => {
+        console.log(error);
+      }
+    );
+  }
+
+```
 
 
 
