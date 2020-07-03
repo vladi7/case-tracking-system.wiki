@@ -58,7 +58,7 @@ export class DashboardComponent implements OnInit {
 
 ```
 
-
+![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/sign.JPG)
 
 ![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/output1.JPG)
 
@@ -166,6 +166,12 @@ refresh(){
 ```
 
 ![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/output2.JPG)
+
+![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/delete.JPG)
+
+![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/upload.JPG)
+
+
 
 
 ## Step 2. we created a database with Firebase. <br>
@@ -329,7 +335,7 @@ export class FilelistService {
 
 ```
 
-
+![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/conflict.JPG)
 
  
 
