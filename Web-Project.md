@@ -1,5 +1,8 @@
 Please consult the README for the whole project to understand how to install and run the project
 
+Note that the project has two parts: The main project and the rest server. The database with cases and documents is stored on the main server. The actual files(any type of files) are stored in firestorage on the main project. This is done to keep the actual files closer to the system and don't transmit them from another project such as rest API
+
+
 In this project we developed a Responsive and Interactive MEAN stack application for a Case Tracking System.
 1. We used Angular and Bootstrap to create a Responsive and Interactive Front-End
 1. We created a database with Firebase. Firebase gives us a complete solution for backend and a real time Database as well as datastorage
