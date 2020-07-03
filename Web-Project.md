@@ -62,7 +62,7 @@ export class DashboardComponent implements OnInit {
 
 ![](https://github.com/vladi7/Web-Project-Exam/blob/master/Documentation/output1.JPG)
 
-### Caselist Page
+### Case Pages
 
 ```ts
 caselist.service.ts
