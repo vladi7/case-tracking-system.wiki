@@ -293,7 +293,7 @@ export class FilelistService {
 
 ## Conflict of interests Handling, when the file is accessed, then we add emails to the cases without that file.
 
-```
+```ts
  //handling of COI
   handleOtherCases(id){
     let currentUserEmail = this.authService.getUserData;
